@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Партнёрам — RUS_IT</title>
+  <meta name="description" content="Сотрудничество с компаниями, инвестфондами, бизнес-школами, музеями и СМИ." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+<div data-header></div>
+
+<div class="container">
+  <nav class="crumbs"><a href="../index.html">Главная</a><span>/</span>Партнёрам</nav>
+</div>
+
+<section class="page-header">
+  <div class="container">
+    <div class="accent-bar accent-bar--partners"></div>
+    <span class="eyebrow">Раздел · сотрудничество</span>
+    <h1>История вашего бизнеса — часть большой истории. Давайте оцифруем её вместе</h1>
+    <p class="lead mt-2">Мы помогаем компаниям, фондам, бизнес-школам и СМИ работать с предпринимательской историей России — собирать, интерпретировать и превращать в обучающий контент.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Форматы партнёрства</h2>
+    <div class="cards cards--2">
+      <article class="card card--partners">
+        <div class="card__eyebrow">B2B</div>
+        <h3>Бизнесам и корпорациям</h3>
+        <p>Сбор и оцифровка истории компании. Глубокое интервью с основателями, оцифровка документов и архивных материалов, создание корпоративного лонгрида или короткого фильма. Используется на сайте компании, в HR-материалах, для коммуникации с клиентами и инвесторами.</p>
+      </article>
+
+      <article class="card card--partners">
+        <div class="card__eyebrow">Исследования</div>
+        <h3>Инвестиционным фондам</h3>
+        <p>Совместные исследования по циклам отраслей. Анализ долгосрочных трендов с историческим контекстом. Эксклюзивные отчёты под брендом фонда — для презентации стратегии LP-инвесторам.</p>
+      </article>
+
+      <article class="card card--partners">
+        <div class="card__eyebrow">Образование</div>
+        <h3>Бизнес-школам</h3>
+        <p>Совместная разработка учебных кейсов на основе российской истории бизнеса. У нас — материалы и методология, у бизнес-школы — студенты и педагогический процесс. Возможны совместные курсы, учебники, программы MBA.</p>
+      </article>
+
+      <article class="card card--partners">
+        <div class="card__eyebrow">Культура</div>
+        <h3>Музеям и культурным институциям</h3>
+        <p>Совместные выставки, интерактивные экспозиции, оцифровка фондов. Например, выставка «100 лет российского предпринимателя» с мультимедийным сопровождением.</p>
+      </article>
+
+      <article class="card card--partners">
+        <div class="card__eyebrow">Медиа</div>
+        <h3>СМИ</h3>
+        <p>Поставка экспертных комментариев, готовых аналитических справок и инфографики. Соавторство в больших проектах — циклах статей, документальных фильмах, спецпроектах.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background: var(--c-bg-alt);">
+  <div class="container">
+    <h2>Что получает партнёр</h2>
+    <div class="callout" style="border-left-color: var(--c-partners);">
+      <ul style="padding-left: 1.25rem;">
+        <li>Профессиональную команду исследователей и редакторов</li>
+        <li>Доступ к архивам, базе данных и методологии</li>
+        <li>Право использовать совместный продукт под своим брендом</li>
+        <li>Дистрибуцию через нашу аудиторию (предприниматели, студенты, журналисты)</li>
+        <li>Долгосрочные отношения, а не разовый заказ</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Заявка на сотрудничество</h2>
+    <p class="lead mb-2">Заполните форму — свяжемся в течение двух рабочих дней.</p>
+    <form class="form" onsubmit="event.preventDefault(); alert('Заявка отправлена. Свяжемся в течение двух рабочих дней.');">
+      <div>
+        <label for="name">Имя</label>
+        <input type="text" id="name" required />
+      </div>
+      <div>
+        <label for="company">Компания</label>
+        <input type="text" id="company" required />
+      </div>
+      <div>
+        <label for="type">Тип сотрудничества</label>
+        <select id="type" required>
+          <option value="">Выберите формат</option>
+          <option>Корпоративный лонгрид / фильм</option>
+          <option>Исследование для инвестфонда</option>
+          <option>Совместный курс для бизнес-школы</option>
+          <option>Выставка / культурный проект</option>
+          <option>Сотрудничество с СМИ</option>
+          <option>Другое</option>
+        </select>
+      </div>
+      <div>
+        <label for="desc">Краткое описание задачи</label>
+        <textarea id="desc" required></textarea>
+      </div>
+      <div>
+        <label for="contact">Контакт (email или Telegram)</label>
+        <input type="text" id="contact" required />
+      </div>
+      <button type="submit" class="btn">Отправить заявку →</button>
+    </form>
+  </div>
+</section>
+
+<div data-footer></div>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

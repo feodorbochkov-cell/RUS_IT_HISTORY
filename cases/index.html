@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Предпринимательские кейсы — RUS_IT</title>
+  <meta name="description" content="Реальные истории российских компаний и предпринимателей. Фильтры по эпохам и отраслям." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+<div data-header></div>
+
+<div class="container">
+  <nav class="crumbs"><a href="../index.html">Главная</a><span>/</span>Предпринимательские кейсы</nav>
+</div>
+
+<section class="page-header">
+  <div class="container">
+    <div class="accent-bar accent-bar--cases"></div>
+    <span class="eyebrow">Раздел · база кейсов</span>
+    <h1>Предпринимательские кейсы</h1>
+    <p class="lead mt-2">Реальные истории. Каждый кейс структурирован одинаково: контекст эпохи, модель бизнеса, ключевая ошибка, точка роста, урок для современного предпринимателя.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h3 style="font-size: 14px; font-weight: 400; letter-spacing: 0.16px; color: var(--ink-muted); margin-bottom: 12px;">Фильтр по эпохе</h3>
+    <div class="filters">
+      <button class="filter active" data-filter="all">Все</button>
+      <button class="filter" data-filter="empire">Империя</button>
+      <button class="filter" data-filter="soviet">Советский период</button>
+      <button class="filter" data-filter="1990s">1990-е</button>
+      <button class="filter" data-filter="2000s">2000–2014</button>
+      <button class="filter" data-filter="2014-2022">2014–2022</button>
+      <button class="filter" data-filter="2022">2022+</button>
+    </div>
+
+    <div class="cards cards--3" data-filterable>
+      <article class="card card--cases" data-tags="empire,textile">
+        <a href="morozovy.html" class="card__link">
+          <div class="card__eyebrow">Империя · Текстиль</div>
+          <h3>Морозовы: текстильная империя на доверии</h3>
+          <p>Из крепостных крестьян — в крупнейшую текстильную династию. Старообрядческая община как инфраструктурный актив.</p>
+          <span class="card__arrow">Открыть</span>
+        </a>
+      </article>
+
+      <article class="card card--cases" data-tags="soviet,1990s">
+        <a href="cooperatives.html" class="card__link">
+          <div class="card__eyebrow">1988–1991 · Разное</div>
+          <h3>Кооперативы конца 1980-х</h3>
+          <p>200 000 кооперативов за два года. Откуда пришли Ходорковский, Гусинский, Бендукидзе. Арбитраж двух рынков.</p>
+          <span class="card__arrow">Открыть</span>
+        </a>
+      </article>
+
+      <article class="card card--cases" data-tags="2000s,1990s,retail">
+        <a href="magnit-pyaterochka.html" class="card__link">
+          <div class="card__eyebrow">2000–2014 · Ритейл</div>
+          <h3>«Пятёрочка» и «Магнит»</h3>
+          <p>Ритейл-революция. Ставка на «магазин у дома» в регионах против гипермаркетов в Москве.</p>
+          <span class="card__arrow">Открыть</span>
+        </a>
+      </article>
+
+      <article class="card card--cases" data-tags="2000s,2014-2022,2022,it">
+        <a href="yandex.html" class="card__link">
+          <div class="card__eyebrow">1997 → настоящее · IT</div>
+          <h3>Яндекс: как локальный поисковик победил Google</h3>
+          <p>60% рынка поиска до 2020-х, эволюция в экосистему, реструктуризация 2022–2024.</p>
+          <span class="card__arrow">Открыть</span>
+        </a>
+      </article>
+
+      <article class="card card--cases" data-tags="2014-2022,2022,ecommerce">
+        <a href="wildberries.html" class="card__link">
+          <div class="card__eyebrow">2004 → настоящее · E-commerce</div>
+          <h3>Wildberries: маркетплейс из квартиры</h3>
+          <p>От дропшиппинга немецких каталогов до крупнейшего ритейлера СНГ. Сеть ПВЗ как главный продукт.</p>
+          <span class="card__arrow">Открыть</span>
+        </a>
+      </article>
+    </div>
+
+    <p class="lead mt-4" style="color: var(--c-text-muted); font-size: 0.9375rem;">База пополняется. На старте — 5 ключевых кейсов, до конца года — 50+.</p>
+  </div>
+</section>
+
+<div data-footer></div>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

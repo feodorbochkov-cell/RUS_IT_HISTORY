@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Контакты — RUS_IT</title>
+  <meta name="description" content="Связь с командой RUS_IT. Telegram, email, социальные сети." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+<div data-header></div>
+
+<div class="container">
+  <nav class="crumbs"><a href="../index.html">Главная</a><span>/</span>Контакты</nav>
+</div>
+
+<section class="page-header">
+  <div class="container">
+    <div class="accent-bar accent-bar--contacts"></div>
+    <span class="eyebrow">Раздел · связь</span>
+    <h1>Контакты</h1>
+    <p class="lead mt-2">Главный канал — Telegram. Для деловых вопросов — почта. Для тёплого разговора — чат сообщества.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Каналы связи</h2>
+    <div class="cards cards--2">
+      <article class="card">
+        <div class="card__eyebrow">Email · общий</div>
+        <h3>hello@rus-it.example</h3>
+        <p>Для любых вопросов, идей, обратной связи.</p>
+      </article>
+      <article class="card">
+        <div class="card__eyebrow">Email · партнёрство</div>
+        <h3>partners@rus-it.example</h3>
+        <p>Для деловых предложений и сотрудничества.</p>
+      </article>
+      <article class="card">
+        <div class="card__eyebrow">Email · студентам</div>
+        <h3>students@rus-it.example</h3>
+        <p>Образовательные запросы, программа стажировок.</p>
+      </article>
+      <article class="card" id="subscribe">
+        <div class="card__eyebrow">Telegram · канал</div>
+        <h3>@rus_it</h3>
+        <p>Главный канал коммуникации с аудиторией. Дайджест по понедельникам, анонсы новых материалов.</p>
+      </article>
+      <article class="card">
+        <div class="card__eyebrow">Telegram · чат</div>
+        <h3>@rus_it_chat</h3>
+        <p>Чат сообщества для предпринимателей и других участников — нетворк, обсуждения.</p>
+      </article>
+      <article class="card">
+        <div class="card__eyebrow">YouTube · ВКонтакте</div>
+        <h3>Видеоконтент</h3>
+        <p>Интервью, видео-таймлайны, лекции команды и приглашённых экспертов.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background: var(--c-bg-alt);">
+  <div class="container">
+    <h2>Команда</h2>
+    <p class="lead mb-2">Маленькая команда, делающая большую историю.</p>
+    <div class="team mt-2">
+      <div class="team__card">
+        <h4>Эрнест Амдий</h4>
+        <div class="team__role">Стратег</div>
+        <p class="team__bio">Отвечает за концепцию и развитие проекта. Формирует видение и работает с партнёрами.</p>
+      </div>
+      <div class="team__card">
+        <h4>Максим Кривачёв</h4>
+        <div class="team__role">Проджект-менеджер</div>
+        <p class="team__bio">Организует работу команды, контролирует сроки, ведёт бэклог.</p>
+      </div>
+      <div class="team__card">
+        <h4>Анастасия Минькова</h4>
+        <div class="team__role">Дизайнер</div>
+        <p class="team__bio">Создаёт макеты в Figma, отвечает за визуальный язык проекта.</p>
+      </div>
+      <div class="team__card">
+        <h4>Алекс</h4>
+        <div class="team__role">SMM</div>
+        <p class="team__bio">Отвечает за продвижение через социальные сети и контент-маркетинг.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Написать в команду</h2>
+    <form class="form" onsubmit="event.preventDefault(); alert('Сообщение отправлено. Спасибо!');">
+      <div>
+        <label for="cname">Имя</label>
+        <input type="text" id="cname" required />
+      </div>
+      <div>
+        <label for="cemail">Email</label>
+        <input type="email" id="cemail" required />
+      </div>
+      <div>
+        <label for="cmsg">Сообщение</label>
+        <textarea id="cmsg" required></textarea>
+      </div>
+      <button type="submit" class="btn">Отправить →</button>
+    </form>
+  </div>
+</section>
+
+<div data-footer></div>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

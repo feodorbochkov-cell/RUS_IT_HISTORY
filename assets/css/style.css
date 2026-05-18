@@ -1,0 +1,745 @@
+/* ============================================================
+   RUS_IT — Carbon (IBM)-inspired design system
+   Source: DESIGN.md (IBM Plex Sans · IBM Blue · flat square)
+   ============================================================ */
+:root {
+  /* Colors — Carbon palette */
+  --ibm-blue:        #0f62fe;
+  --ibm-blue-hover:  #0050e6;
+  --ibm-blue-60:     #0043ce;
+  --ibm-blue-80:     #002d9c;
+  --on-primary:      #ffffff;
+
+  --ink:             #161616;
+  --ink-muted:       #525252;
+  --ink-subtle:      #8c8c8c;
+
+  --canvas:          #ffffff;
+  --surface-1:       #f4f4f4;
+  --surface-2:       #e0e0e0;
+  --hairline:        #e0e0e0;
+  --hairline-strong: #161616;
+
+  --inverse-canvas:    #161616;
+  --inverse-surface-1: #262626;
+  --inverse-ink:       #ffffff;
+  --inverse-ink-muted: #c6c6c6;
+
+  --semantic-error:   #da1e28;
+  --semantic-success: #24a148;
+
+  /* Legacy section-accent variables (DESIGN.md forbids a second brand color —
+     all section accents collapse to IBM Blue, hairlines stay charcoal/gray). */
+  --c-bg:            var(--canvas);
+  --c-bg-alt:        var(--surface-1);
+  --c-bg-dark:       var(--inverse-canvas);
+  --c-text:          var(--ink);
+  --c-text-muted:    var(--ink-muted);
+  --c-border:        var(--hairline);
+  --c-border-strong: var(--hairline-strong);
+  --c-home:          var(--ibm-blue);
+  --c-eras:          var(--ibm-blue);
+  --c-cases:         var(--ibm-blue);
+  --c-media:         var(--ibm-blue);
+  --c-students:      var(--ibm-blue);
+  --c-partners:      var(--ibm-blue);
+  --c-contacts:      var(--ibm-blue);
+
+  /* Typography */
+  --f-sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+
+  /* Spacing — 4px Carbon grid */
+  --s-xxs: 4px;
+  --s-xs:  8px;
+  --s-sm:  12px;
+  --s-md:  16px;
+  --s-lg:  24px;
+  --s-xl:  32px;
+  --s-xxl: 48px;
+  --s-section: 96px;
+
+  /* Layout */
+  --max-w: 1312px;
+  --pad-x: clamp(16px, 4vw, 32px);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--f-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.16px;
+  color: var(--ink);
+  background: var(--canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img, svg { max-width: 100%; display: block; }
+a { color: var(--ibm-blue); text-decoration: none; }
+a:hover { color: var(--ibm-blue-60); }
+button { font: inherit; cursor: pointer; border: none; background: none; }
+
+/* ============================================================
+   Typography — Carbon scale, IBM Plex weight 300 on display
+   ============================================================ */
+h1, h2, h3, h4 { color: var(--ink); letter-spacing: 0; }
+
+h1 {
+  font-size: clamp(42px, 6vw, 76px);
+  font-weight: 300;          /* IBM signature light display */
+  line-height: 1.17;
+  letter-spacing: -0.5px;
+}
+h2 {
+  font-size: clamp(32px, 4vw, 42px);
+  font-weight: 300;
+  line-height: 1.20;
+  margin-bottom: var(--s-lg);
+}
+h3 {
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.33;
+  margin-bottom: var(--s-sm);
+}
+h4 {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.40;
+}
+
+p { margin-bottom: var(--s-md); }
+p:last-child { margin-bottom: 0; }
+
+.lead {
+  font-size: 20px;
+  line-height: 1.40;
+  font-weight: 400;
+  color: var(--ink-muted);
+  max-width: 60ch;
+  letter-spacing: 0;
+}
+
+/* Eyebrow — Carbon resists all-caps tracked eyebrows.
+   Sentence case, 14px, weight 400, 0.16px tracking. */
+.eyebrow {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.29;
+  letter-spacing: 0.16px;
+  color: var(--ink-muted);
+  text-transform: none;
+  margin-bottom: var(--s-md);
+}
+
+/* ============================================================
+   Header — Carbon top nav (48px, white, hairline)
+   ============================================================ */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--canvas);
+  border-bottom: 1px solid var(--hairline);
+}
+.site-header__inner {
+  max-width: var(--max-w); margin: 0 auto;
+  padding: 0 var(--pad-x);
+  display: flex; align-items: center; justify-content: space-between;
+  height: 48px; gap: var(--s-xl);
+}
+.logo {
+  font-family: var(--f-sans);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.16px;
+  color: var(--ink);
+  display: flex; align-items: center; gap: 6px;
+}
+.logo__mark { color: var(--ibm-blue); font-weight: 700; }
+.site-footer .logo, .site-footer .logo__mark { color: var(--inverse-ink); }
+.site-footer .logo__mark { color: var(--ibm-blue); }
+
+.nav { display: flex; gap: var(--s-lg); align-items: center; }
+.nav a {
+  font-size: 14px; line-height: 1.29; letter-spacing: 0.16px;
+  color: var(--ink); font-weight: 400;
+  padding: 14px 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.12s, color 0.12s;
+}
+.nav a:hover { color: var(--ibm-blue); border-bottom-color: transparent; }
+.nav a.active {
+  color: var(--ink);
+  border-bottom-color: var(--ibm-blue);
+  font-weight: 600;
+}
+.nav__cta {
+  background: var(--ibm-blue);
+  color: var(--on-primary) !important;
+  padding: 12px var(--s-md) !important;
+  border-bottom: none !important;
+  font-weight: 400 !important;
+  height: 32px;
+  display: inline-flex; align-items: center;
+}
+.nav__cta:hover { background: var(--ibm-blue-hover); border-bottom: none !important; color: var(--on-primary) !important; }
+
+.burger { display: none; font-size: 20px; color: var(--ink); }
+@media (max-width: 900px) {
+  .nav {
+    display: none;
+    position: fixed; top: 48px; left: 0; right: 0;
+    background: var(--canvas);
+    flex-direction: column;
+    padding: var(--s-md) var(--pad-x);
+    border-bottom: 1px solid var(--hairline);
+    gap: 0;
+    align-items: stretch;
+  }
+  .nav.open { display: flex; }
+  .nav a { padding: 14px 0; min-height: 48px; }
+  .burger { display: block; }
+}
+
+/* ============================================================
+   Footer — charcoal (only inverted surface above page break)
+   ============================================================ */
+.site-footer {
+  background: var(--inverse-canvas);
+  color: var(--inverse-ink-muted);
+  padding: 64px 0 var(--s-xl);
+  margin-top: var(--s-section);
+}
+.site-footer__grid {
+  max-width: var(--max-w); margin: 0 auto;
+  padding: 0 var(--pad-x);
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--s-xl);
+}
+.site-footer h4 {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.16px;
+  text-transform: none;
+  color: var(--inverse-ink);
+  margin-bottom: var(--s-md);
+}
+.site-footer a {
+  display: block; padding: 6px 0;
+  font-size: 14px; line-height: 1.29; letter-spacing: 0.16px;
+  color: var(--inverse-ink-muted);
+}
+.site-footer a:hover { color: var(--inverse-ink); }
+.site-footer__about { font-size: 14px; line-height: 1.5; color: var(--inverse-ink-muted); }
+.site-footer__about .logo { margin-bottom: var(--s-md); color: var(--inverse-ink); }
+.site-footer__bottom {
+  max-width: var(--max-w); margin: var(--s-xxl) auto 0;
+  padding: var(--s-lg) var(--pad-x) 0;
+  border-top: 1px solid var(--inverse-surface-1);
+  font-size: 12px; letter-spacing: 0.32px; color: var(--inverse-ink-muted);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--s-md);
+}
+@media (max-width: 700px) {
+  .site-footer__grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ============================================================
+   Layout primitives
+   ============================================================ */
+.container { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--pad-x); }
+.section { padding: var(--s-section) 0; }
+.section--tight { padding: var(--s-xxl) 0; }
+
+/* Breadcrumbs */
+.crumbs {
+  font-size: 14px; letter-spacing: 0.16px; color: var(--ink-muted);
+  padding: var(--s-md) 0 0;
+}
+.crumbs a { color: var(--ibm-blue); }
+.crumbs a:hover { color: var(--ibm-blue-60); }
+.crumbs span { margin: 0 var(--s-xs); color: var(--ink-subtle); }
+
+/* ============================================================
+   Hero / page header (canvas, light display headline)
+   ============================================================ */
+.hero, .page-header, .era-header {
+  background: var(--canvas);
+  color: var(--ink);
+  padding: var(--s-section) 0 var(--s-xxl);
+  border-bottom: 1px solid var(--hairline);
+}
+.hero h1, .page-header h1, .era-header h1 { color: var(--ink); max-width: 22ch; }
+.era-header p, .hero .lead, .page-header .lead { color: var(--ink-muted); max-width: 60ch; }
+.era-header .eyebrow, .hero .eyebrow, .page-header .eyebrow { color: var(--ink-muted); }
+
+/* Era-header colorful variants — collapsed to Carbon (no second brand color).
+   We keep the class hooks so the HTML stays untouched. */
+.era-header--empire,
+.era-header--soviet,
+.era-header--1990s,
+.era-header--2000s,
+.era-header--2014,
+.era-header--2022 { background: var(--canvas); }
+
+.hero__ctas { display: flex; gap: var(--s-sm); flex-wrap: wrap; margin-top: var(--s-xl); }
+
+/* ============================================================
+   Buttons — Carbon flat-square, padding 12px 16px
+   ============================================================ */
+.btn {
+  display: inline-flex; align-items: center; gap: var(--s-xs);
+  padding: 12px var(--s-md);
+  font-size: 14px; font-weight: 400;
+  line-height: 1.29; letter-spacing: 0.16px;
+  background: var(--ibm-blue);
+  color: var(--on-primary);
+  border: 1px solid var(--ibm-blue);
+  border-radius: 0;
+  min-height: 48px;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+.btn:hover { background: var(--ibm-blue-hover); border-color: var(--ibm-blue-hover); color: var(--on-primary); }
+.btn:active { background: var(--ibm-blue-80); border-color: var(--ibm-blue-80); }
+
+.btn--ghost {
+  background: var(--canvas);
+  color: var(--ibm-blue);
+  border-color: var(--ibm-blue);
+}
+.btn--ghost:hover {
+  background: var(--canvas);
+  color: var(--ibm-blue-hover);
+  border-color: var(--ibm-blue-hover);
+}
+
+/* ============================================================
+   Cards — 1px hairline, flat, no shadow
+   ============================================================ */
+.cards { display: grid; gap: 1px; background: var(--hairline); }
+.cards--2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.cards--3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+.card {
+  background: var(--canvas);
+  padding: var(--s-lg);
+  border: 0;
+  transition: background 0.12s;
+  position: relative;
+}
+.card::before {
+  /* Carbon-style 1px top hairline accent (replaces the colorful left bar) */
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 0;
+}
+.card:hover { background: var(--surface-1); }
+.card a.card__link { display: block; height: 100%; color: inherit; }
+.card a.card__link:hover { color: inherit; }
+.card__eyebrow {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.32px;
+  color: var(--ink-muted);
+  text-transform: none;
+  margin-bottom: var(--s-sm);
+}
+.card h3 {
+  margin-bottom: var(--s-sm);
+  font-size: 20px; font-weight: 400; line-height: 1.40;
+}
+.card p {
+  font-size: 14px;
+  line-height: 1.50;
+  letter-spacing: 0.16px;
+  color: var(--ink-muted);
+}
+.card__arrow {
+  display: inline-block;
+  margin-top: var(--s-md);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.16px;
+  color: var(--ibm-blue);
+}
+.card__arrow::after { content: " →"; transition: margin 0.12s; }
+.card:hover .card__arrow { color: var(--ibm-blue-hover); }
+.card:hover .card__arrow::after { margin-left: 4px; }
+
+/* All accent-class variants stay flat — IBM Blue is the only brand colour. */
+.card--eras, .card--cases, .card--media,
+.card--students, .card--partners { border: 0; }
+
+/* ============================================================
+   Timeline (homepage) — Carbon: hairlines, no rounded
+   ============================================================ */
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--hairline-strong);
+  margin: var(--s-xl) 0;
+  background: var(--canvas);
+}
+.timeline__node {
+  padding: var(--s-lg) var(--s-md);
+  border-right: 1px solid var(--hairline);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.12s;
+  color: var(--ink);
+}
+.timeline__node:last-child { border-right: 0; }
+.timeline__node:hover { background: var(--surface-1); }
+.timeline__node::before {
+  content: "";
+  position: absolute; top: -5px; left: var(--s-md);
+  width: 8px; height: 8px;
+  background: var(--ibm-blue);
+}
+.timeline__year {
+  font-family: var(--f-sans);
+  font-weight: 300;
+  font-size: 42px;
+  line-height: 1.20;
+  color: var(--ink);
+  margin-bottom: var(--s-xs);
+  letter-spacing: 0;
+}
+.timeline__title {
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.16px;
+  color: var(--ink);
+  margin-bottom: var(--s-xs);
+}
+.timeline__desc {
+  font-size: 14px;
+  line-height: 1.29;
+  letter-spacing: 0.16px;
+  color: var(--ink-muted);
+}
+@media (max-width: 900px) {
+  .timeline { grid-template-columns: 1fr; border-top: 0; }
+  .timeline__node {
+    border-right: 0;
+    border-bottom: 1px solid var(--hairline);
+    padding-left: var(--s-lg);
+  }
+  .timeline__node::before { top: var(--s-lg); left: 0; }
+}
+
+/* ============================================================
+   Article — long-form content (era/case pages)
+   ============================================================ */
+.article {
+  max-width: 720px; margin: 0 auto;
+  padding: var(--s-xxl) 0;
+}
+.article h2 { margin-top: var(--s-xxl); margin-bottom: var(--s-md); font-size: 32px; font-weight: 300; line-height: 1.25; letter-spacing: 0; }
+.article h3 { margin-top: var(--s-xl); margin-bottom: var(--s-sm); font-size: 20px; font-weight: 600; line-height: 1.40; }
+.article p { font-size: 18px; line-height: 1.50; letter-spacing: 0; color: var(--ink); }
+.article ul { padding-left: var(--s-lg); margin-bottom: var(--s-lg); }
+.article li { font-size: 18px; line-height: 1.50; margin-bottom: var(--s-xs); color: var(--ink); }
+.article li strong { color: var(--ink); font-weight: 600; }
+
+/* Callout (Carbon-style: surface-1 with 1px blue bottom rule emphasised as left rule) */
+.callout {
+  background: var(--surface-1);
+  border-left: 2px solid var(--ibm-blue);
+  padding: var(--s-lg) var(--s-xl);
+  margin: var(--s-lg) 0;
+  font-size: 18px;
+  line-height: 1.50;
+  color: var(--ink);
+}
+.callout strong {
+  display: block;
+  margin-bottom: var(--s-xs);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.16px;
+  color: var(--ibm-blue);
+  text-transform: none;
+}
+.callout--cases, .callout--eras { border-left-color: var(--ibm-blue); }
+.callout--cases strong, .callout--eras strong { color: var(--ibm-blue); }
+.callout ul { margin-top: var(--s-xs); }
+.callout li { font-size: 16px; }
+
+.figure-name {
+  background: var(--surface-1);
+  border-left: 2px solid var(--ibm-blue);
+  padding: var(--s-md) var(--s-lg);
+  margin: var(--s-md) 0;
+}
+.figure-name h4 {
+  margin-bottom: var(--s-xs);
+  font-size: 16px; font-weight: 600; line-height: 1.5;
+  letter-spacing: 0.16px; color: var(--ink);
+}
+.figure-name p { font-size: 14px; color: var(--ink-muted); letter-spacing: 0.16px; }
+
+/* ============================================================
+   Filters & tabs (Carbon product-tab)
+   ============================================================ */
+.filters {
+  display: flex; gap: 0; flex-wrap: wrap;
+  margin-bottom: var(--s-xl);
+  border-bottom: 1px solid var(--hairline);
+}
+.filter {
+  padding: var(--s-md) var(--s-lg);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.16px;
+  color: var(--ink-muted);
+  background: var(--canvas);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.12s, border-color 0.12s;
+  min-height: 48px;
+}
+.filter:hover { color: var(--ink); }
+.filter.active {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--ibm-blue);
+}
+
+/* ============================================================
+   Table
+   ============================================================ */
+.table {
+  width: 100%; border-collapse: collapse;
+  margin: var(--s-lg) 0;
+  font-size: 14px;
+}
+.table th, .table td {
+  padding: var(--s-sm) var(--s-md);
+  text-align: left;
+  border-bottom: 1px solid var(--hairline);
+  letter-spacing: 0.16px;
+}
+.table th {
+  background: var(--surface-1);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.16px;
+  text-transform: none;
+}
+.table td:first-child { font-weight: 600; color: var(--ink); }
+
+/* ============================================================
+   Forms (Carbon text-input — surface-1, bottom hairline)
+   ============================================================ */
+.form { display: grid; gap: var(--s-lg); max-width: 560px; }
+.form label {
+  display: block;
+  font-size: 12px; line-height: 1.33; letter-spacing: 0.32px;
+  font-weight: 400; color: var(--ink-muted);
+  margin-bottom: var(--s-xs);
+}
+.form input, .form select, .form textarea {
+  width: 100%;
+  padding: 11px var(--s-md);
+  border: 0;
+  border-bottom: 1px solid var(--surface-2);
+  font-family: var(--f-sans);
+  font-size: 16px; line-height: 1.50; letter-spacing: 0.16px;
+  color: var(--ink);
+  background: var(--surface-1);
+  border-radius: 0;
+  transition: border-color 0.12s;
+  min-height: 48px;
+}
+.form input:focus, .form select:focus, .form textarea:focus {
+  outline: none;
+  border-bottom: 2px solid var(--ibm-blue);
+  padding-bottom: 10px;
+}
+.form textarea { min-height: 120px; resize: vertical; }
+
+/* ============================================================
+   Accent bars (Carbon: a thin charcoal/blue rule above the eyebrow)
+   ============================================================ */
+.accent-bar {
+  height: 1px;
+  width: 64px;
+  background: var(--ibm-blue);
+  margin-bottom: var(--s-md);
+}
+.accent-bar--eras,
+.accent-bar--cases,
+.accent-bar--media,
+.accent-bar--students,
+.accent-bar--partners,
+.accent-bar--contacts { background: var(--ibm-blue); }
+
+/* ============================================================
+   Audience grid (Carbon: hairline-separated tiles)
+   ============================================================ */
+.audience {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1px;
+  background: var(--hairline);
+  border: 1px solid var(--hairline);
+  margin-top: var(--s-xl);
+}
+.audience__item {
+  padding: var(--s-xl);
+  background: var(--canvas);
+  border: 0;
+}
+.audience__item h3 {
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.40;
+  margin-bottom: var(--s-sm);
+}
+.audience__item p {
+  font-size: 14px;
+  line-height: 1.50;
+  letter-spacing: 0.16px;
+  color: var(--ink-muted);
+}
+
+/* ============================================================
+   Newsletter / CTA banner (Carbon full-bleed blue)
+   ============================================================ */
+.newsletter {
+  background: var(--ibm-blue);
+  color: var(--on-primary);
+  padding: var(--s-xxl) 0;
+}
+.newsletter h2 {
+  color: var(--on-primary);
+  font-weight: 300;
+  font-size: 32px;
+  line-height: 1.25;
+  letter-spacing: 0;
+  margin-bottom: var(--s-md);
+}
+.newsletter p {
+  color: var(--on-primary);
+  opacity: 0.95;
+  max-width: 50ch;
+  font-size: 18px;
+  line-height: 1.50;
+}
+.newsletter__form {
+  display: flex; gap: 0;
+  margin-top: var(--s-lg);
+  max-width: 480px;
+}
+.newsletter__form input {
+  flex: 1;
+  padding: 11px var(--s-md);
+  border: 0;
+  border-bottom: 1px solid rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.12);
+  color: var(--on-primary);
+  font-family: var(--f-sans);
+  font-size: 16px; line-height: 1.50; letter-spacing: 0.16px;
+  border-radius: 0;
+  min-height: 48px;
+}
+.newsletter__form input::placeholder { color: rgba(255,255,255,0.7); }
+.newsletter__form input:focus {
+  outline: none;
+  border-bottom: 2px solid var(--on-primary);
+  padding-bottom: 10px;
+}
+.newsletter__form button {
+  padding: 12px var(--s-md);
+  background: var(--ink);
+  color: var(--on-primary);
+  font-size: 14px; font-weight: 400;
+  letter-spacing: 0.16px;
+  border-radius: 0;
+  min-height: 48px;
+  border: 1px solid var(--ink);
+}
+.newsletter__form button:hover { background: var(--inverse-surface-1); }
+
+/* ============================================================
+   Metrics — Carbon hairline-separated tiles
+   ============================================================ */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1px;
+  background: var(--hairline);
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+.metric { padding: var(--s-xl); background: var(--canvas); }
+.metric__num {
+  font-family: var(--f-sans);
+  font-weight: 300;
+  font-size: 60px;
+  line-height: 1.17;
+  letter-spacing: -0.4px;
+  color: var(--ink);
+  margin-bottom: var(--s-xs);
+}
+.metric__label {
+  font-size: 14px;
+  line-height: 1.29;
+  letter-spacing: 0.16px;
+  color: var(--ink-muted);
+}
+
+/* ============================================================
+   Team
+   ============================================================ */
+.team {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1px;
+  background: var(--hairline);
+  border: 1px solid var(--hairline);
+}
+.team__card { padding: var(--s-lg); background: var(--canvas); }
+.team__card h4 {
+  margin-bottom: var(--s-xs);
+  font-size: 18px;
+  font-weight: 600;
+}
+.team__role {
+  font-family: var(--f-sans);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.16px;
+  text-transform: none;
+  color: var(--ibm-blue);
+  margin-bottom: var(--s-sm);
+}
+.team__bio {
+  font-size: 14px;
+  line-height: 1.50;
+  letter-spacing: 0.16px;
+  color: var(--ink-muted);
+}
+
+/* ============================================================
+   Utility
+   ============================================================ */
+.text-center { text-align: center; }
+.mt-2 { margin-top: var(--s-lg); }
+.mb-2 { margin-bottom: var(--s-lg); }
+.mt-4 { margin-top: var(--s-xxl); }
+
+/* All-radius zero — Carbon flat-square aesthetic */
+button, input, select, textarea, .btn, .card, .filter,
+.callout, .figure-name, .timeline__node,
+.audience__item, .team__card, .metric, .nav__cta { border-radius: 0; }
