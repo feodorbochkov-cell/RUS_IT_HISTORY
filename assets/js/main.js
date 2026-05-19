@@ -72,7 +72,6 @@
       </div>
       <div class="site-footer__bottom">
         <span>© 2026 RUS_IT. Все права защищены.</span>
-        <span>Версия 1.0 — MVP</span>
       </div>
     </footer>
   `;
